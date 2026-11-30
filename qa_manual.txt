@@ -1,0 +1,119 @@
+Q: What is a loop invariant?
+A: A loop invariant is a formal statement about the variables in a program that holds true before and after each iteration of a loop. It is used to mathematically prove the correctness of an algorithm through three steps: initialization, maintenance, and termination.
+
+Q: What does Theta notation describe?
+A: Theta notation (\Theta) provides an asymptotically tight bound on the growth rate of a function from both above and below. If f(n) = Theta(g(n)), then f(n) grows at the exact same rate as g(n) within constant factors for sufficiently large inputs.
+
+Q: What does big-O notation describe?
+A: Big-O notation (O) describes an asymptotic upper bound on the growth rate of an algorithm's running time or space requirements. It guarantees that for large enough input sizes n, the function will grow no faster than a constant multiple of g(n).
+
+Q: What does Omega notation describe?
+A: Omega notation (Omega) describes an asymptotic lower bound on the growth rate of a function. It indicates that for sufficiently large input sizes n, the algorithm's running time or resource usage grows at least as fast as a constant multiple of g(n).
+
+Q: What is the divide-and-conquer paradigm?
+A: Divide-and-conquer is an algorithmic strategy that breaks a problem into smaller, independent subproblems of the same type, solves them recursively, and then combines their solutions to solve the original problem. Common examples include merge sort, quicksort, and binary search
+
+Q: What is a recurrence?
+A: A recurrence is an equation or inequality that defines a function in terms of its value on smaller inputs. Recurrences are commonly used to express the running time of recursive algorithms, such as T(n) = 2T(n/2) + Theta(n) for merge sort.
+
+Q: What is the substitution method for solving recurrences?
+A: The substitution method involves guessing the asymptotic form of the solution to a recurrence and then using mathematical induction to prove that the guess holds. During the inductive step, constants are chosen carefully to show the bound holds for both the base case and larger inputs.
+
+Q: What is a recursion tree?
+A: A recursion tree is a visual diagram that models the costs incurred at each level of a recursive algorithm's execution. By summing the costs across each level and then summing all levels together, one can generate a well-informed guess for the total running time.
+
+Q: What does the master theorem say?
+A: The master theorem provides a direct "cookbook" method for solving recurrences of the form T(n) = aT(n/b) + f(n), where $a \ge 1$ and b \gt 1. It compares the work done at the root f(n) against the work at the leaves n^{log_b a} across three distinct cases to yield tight asymptotic bounds.
+
+Q: How does merge sort work?
+A: Merge sort recursively divides an unsorted array into two halves until each subarray contains a single element. It then repeatedly merges the sorted subarrays back together in linear time by comparing their smallest unmerged elements until the entire array is sorted.
+
+Q: What is the worst-case running time of quicksort?
+A: The worst-case running time of quicksort is Theta(n^2). This occurs when the partitioning routine consistently produces maximally unbalanced splits—such as one subproblem of size n - 1 and one of size $0$—which happens when the input array is already sorted or reverse-sorted.
+
+Q: What is the heap property?
+A: The heap property dictates the ordering relationship between parent and child nodes in a binary heap. In a max-heap, every parent node's key is greater than or equal to its children's keys, whereas in a min-heap, every parent's key is less than or equal to its children's keys.
+
+Q: How does heapsort work?
+A: Heapsort first transforms an unsorted array into a max-heap in O(n) time. It then repeatedly swaps the maximum element at the root with the last element of the heap, reduces the heap size by one, and restores the max-heap property via max-heapify until the array is sorted in O(n \log n) time.
+
+Q: How does counting sort work?
+A: Counting sort is a non-comparison sorting algorithm for integers within a small, known range $0$ to $k$. It counts the occurrences of each distinct element in an auxiliary array, computes prefix sums to determine exact output positions, and places elements into the sorted output array in Theta(n + k) time.
+
+Q: What is a binary search tree?
+A: A binary search tree (BST) is a rooted binary tree where each node stores a key satisfying the binary-search-tree property: all keys in a node's left subtree are less than or equal to the node's key, and all keys in its right subtree are greater than or equal to it. This structure enables search, insertion, and deletion in O(h) time, where $h$ is the tree height.
+
+Q: What are the properties of a red-black tree?
+A: A red-black tree is a self-balancing binary search tree satisfying five invariants: every node is red or black, the root is black, every leaf (NIL) is black, red nodes cannot have red children, and all simple paths from any node to descendant leaves contain the same number of black nodes. These rules guarantee a tree height of O(log n)
+
+Q: What is a hash table?
+A: A hash table is a data structure that maps keys to values using a hash function to compute an index into an array of slots or buckets. Under uniform hashing assumptions, it supports dictionary operations—search, insert, and delete—in Theta(1) average-case time.
+
+Q: How are collisions resolved in a hash table?
+A: Collisions—when two distinct keys hash to the same slot—are primarily resolved via chaining or open addressing. Chaining stores all elements hashing to the same slot in a linked list, while open addressing probes subsequent slots in the table using linear, quadratic, or double hashing until an empty slot is found.
+
+Q: What is dynamic programming?
+A: Dynamic programming is an optimization technique that solves complex problems by breaking them down into simpler, overlapping subproblems. It solves each subproblem only once and stores its result in a table (via memoization or bottom-up tabulation) to avoid redundant computations.
+
+Q: What is optimal substructure?
+A: A problem exhibits optimal substructure if an optimal solution to the overall problem contains within it optimal solutions to its subproblems. This property allows algorithms to construct global optima systematically from local optima, which is essential for both dynamic programming and greedy algorithms.
+
+Q: What are overlapping subproblems?
+A: Overlapping subproblems occur when a recursive algorithm revisits and solves the exact same subproblems multiple times rather than generating entirely new ones. Dynamic programming exploits this property by caching subproblem solutions so each is computed only once.
+
+Q: What is the rod-cutting problem?
+A: The rod-cutting problem asks how to cut a steel rod of length $n$ into smaller integer-length pieces to maximize total revenue, given a price table p_i for each length i. It is a classic dynamic programming problem with 2^{n-1} possible cutting combinations that can be solved in Theta(n^2) time.
+
+Q: What is the longest common subsequence problem?
+A: Given two sequences X and Y, the longest common subsequence (LCS) problem finds a subsequence of maximum length that appears in both sequences in the same relative order (though not necessarily contiguously). Using dynamic programming, it is solved in Theta(mn) time for sequences of lengths m and n.
+
+Q: What is the greedy-choice property?
+A: The greedy-choice property states that a globally optimal solution can be reached by making a locally optimal (greedy) choice at each step. Unlike dynamic programming, greedy choices depend only on choices made so far and never require solving subproblems beforehand.
+
+Q: What is the activity-selection problem?
+A: The activity-selection problem seeks the maximum-size subset of mutually compatible activities competing for a single shared resource, given each activity's start and finish times. Sorting activities by finish time and greedily selecting the earliest-finishing compatible activity yields an optimal solution in O(n log n) time
+
+Q: How does Huffman coding work?
+A: Huffman coding constructs an optimal variable-length prefix code for lossless data compression based on character frequencies. It uses a min-priority queue to repeatedly merge the two least-frequent nodes into a new internal node until a single binary tree remains, assigning shorter bit codes to more frequent characters.
+
+Q: How does breadth-first search work?
+A: Breadth-first search (BFS) explores a graph systematically in layers, visiting all vertices at distance k from a source vertex before visiting any vertices at distance k + 1. Using a FIFO queue, it computes shortest-path distances in unweighted graphs in O(V + E) time.
+
+Q: How does depth-first search work?
+A: Depth-first search (DFS) explores a graph by plunging as deep as possible along each branch before backtracking to explore unvisited edges. Using recursion or an explicit stack, it runs in Theta(V + E) time and assigns discovery and finish timestamps useful for cycle detection and topological sorting. 
+
+Q: What is a topological sort?
+A: A topological sort of a directed acyclic graph (DAG) is a linear ordering of all its vertices such that for every directed edge (u, v), vertex u appears before vertex v in the ordering. It can be computed in Theta(V + E) time by ordering vertices in decreasing order of their DFS finish times.
+
+Q: What is a minimum spanning tree?
+A: Given a connected, undirected, weighted graph, a minimum spanning tree (MST) is an acyclic subset of edges that connects all vertices together while minimizing the total sum of edge weights. An MST always contains exactly vert{}V\vert{} - 1 edges.
+
+Q: How does Kruskal's algorithm work?
+A: Kruskal's algorithm builds an MST by sorting all edges in non-decreasing order of weight and iterating through them one by one. Using a disjoint-set (union-find) data structure, it adds an edge to the growing forest if and only if the edge connects two distinct trees without forming a cycle, running in O(E \log V) time.
+
+Q: How does Prim's algorithm work?
+A: Prim's algorithm grows a single MST starting from an arbitrary root vertex by repeatedly adding the lightest edge that connects a vertex inside the tree to a vertex outside it. Using a min-priority queue to track minimum edge weights to unvisited vertices, it runs in O(E log V) time with binary heaps.
+
+Q: How does Dijkstra's algorithm work?
+A: Dijkstra's algorithm finds single-source shortest paths in a weighted graph with non-negative edge weights. It maintains a set of settled vertices and greedily selects the unvisited vertex with the smallest tentative distance via a min-priority queue, relaxing all its outgoing edges.
+
+Q: How does the Bellman-Ford algorithm work?
+A: The Bellman-Ford algorithm solves the single-source shortest-paths problem in graphs that may contain negative-weight edges. It relaxes every edge in the graph vert{}V\vert{} - 1 times in O(VE) time, and performs one final pass to detect whether a reachable negative-weight cycle exists.
+
+Q: What is the maximum-flow problem?
+A: Given a directed flow network with edge capacities, a source s, and a sink t, the maximum-flow problem seeks the greatest rate at which material can be shipped from s to t without violating any edge capacity or flow conservation constraints. It is commonly solved using augmenting-path methods like Ford-Fulkerson or Edmonds-Karp.
+
+Q: What is the class NP?
+A: NP (nondeterministic polynomial time) is the class of decision problems for which a proposed solution ("certificate") can be verified as correct in polynomial time by a deterministic algorithm. Every problem in P is also in NP, though whether text{P} = text{NP} remains an open question.
+
+Q: What does it mean for a problem to be NP-complete?
+A: A decision problem is NP-complete if it belongs to the class NP and every other problem in NP can be reduced to it in polynomial time. Consequently, NP-complete problems represent the hardest problems in NP; finding a polynomial-time algorithm for any single one would solve all NP problems in polynomial time.
+
+Q: What is a polynomial-time reduction?
+A: A polynomial-time reduction transforms any instance of a decision problem A into an instance of a decision problem B in polynomial time such that the answer to A is "yes" if and only if the answer to B is "yes." It demonstrates that problem B is at least as hard as problem A up to a polynomial factor.
+
+Q: What is an approximation algorithm?
+A: An approximation algorithm is a polynomial-time algorithm that finds near-optimal solutions for NP-hard optimization problems where exact polynomial-time solutions are unlikely to exist. It comes with a mathematical guarantee bounding how far its output can deviate from the true optimal value.
+
+Q: What is amortized analysis?
+A: Amortized analysis determines the average running time per operation over a worst-case sequence of data structure operations. Unlike average-case analysis, it makes no probabilistic assumptions about inputs, guaranteeing that the average cost holds even in the worst possible sequence using aggregate, accounting, or potential methods.

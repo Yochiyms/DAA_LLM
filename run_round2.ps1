@@ -1,0 +1,2 @@
+python train_gpt.py --name b_mid4k --tok bpe --vocab_size 4000 --extra extra_clean.txt --n_layer 8 --n_embd 512 --n_head 8 --block_size 512 --batch_size 16 --accum 2 --dropout 0.2 --weight_decay 0.05 --tie_weights --max_iters 10000
+python train_gpt.py --name b_mid4k_boost --tok bpe --vocab_size 4000 --extra extra_boosted.txt --n_layer 8 --n_embd 512 --n_head 8 --block_size 512 --batch_size 16 --accum 2 --dropout 0.2 --weight_decay 0.05 --tie_weights --max_iters 10000

@@ -1,0 +1,4 @@
+python train_gpt.py --name c_extra --tok char --extra extra_clean.txt --dropout 0.2 --weight_decay 0.05 --max_iters 15000
+python train_gpt.py --name b_small --tok bpe --vocab_size 2000 --extra extra_clean.txt --n_layer 6 --n_embd 384 --n_head 6 --block_size 512 --batch_size 16 --accum 2 --dropout 0.2 --weight_decay 0.05 --tie_weights --max_iters 6000
+python train_gpt.py --name b_4k --tok bpe --vocab_size 4000 --extra extra_clean.txt --n_layer 6 --n_embd 384 --n_head 6 --block_size 512 --batch_size 16 --accum 2 --dropout 0.2 --weight_decay 0.05 --tie_weights --max_iters 6000
+python train_gpt.py --name b_mid --tok bpe --vocab_size 2000 --extra extra_clean.txt --n_layer 8 --n_embd 512 --n_head 8 --block_size 512 --batch_size 16 --accum 2 --dropout 0.25 --weight_decay 0.05 --tie_weights --max_iters 6000

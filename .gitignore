@@ -1,0 +1,22 @@
+# environment
+venv/
+__pycache__/
+*.pyc
+.vscode/
+
+# copyrighted or large data (keep local only)
+*.pdf
+book.txt
+book_clean.txt
+extra_data/
+extra_clean.txt
+extra_boosted.txt
+wikipedia_raw_backup.txt
+wiki_done.log
+qa_data.json
+chroma_db/
+
+# model weights and old experiments
+*.pt
+contaminated_runs/
+old_rag_experiment/
